@@ -20,3 +20,11 @@ shadcn.components(
     lock = "//private/snapshots:lock.json",
 )
 use_repo(shadcn, "shadcn")
+
+bazel_dep(name = "llvm", version = "0.8.28", dev_dependency = True)
+
+register_toolchains(
+    "@llvm//toolchain:linux_aarch64_to_linux_aarch64",
+    "@llvm//toolchain:linux_x86_64_to_linux_x86_64",
+    dev_dependency = True,
+)
