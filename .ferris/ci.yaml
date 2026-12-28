@@ -206,13 +206,13 @@ jobs:
       - name: Vitest integration, vitest runs
         run: .github/scripts/vitest_integration.sh e2e/react --lockfile_mode=error
 
-  vitest-integration-watch-targets:
-    name: vitest-integration (watch-targets)
+  vitest-integration-watch:
+    name: vitest-integration (watch)
     timeout_secs: 1800
     env:
-      VITEST_INTEGRATION_GROUP: watch-targets
+      VITEST_INTEGRATION_GROUP: watch
     steps:
-      - name: Vitest integration, .watch targets
+      - name: Vitest integration, .watch targets and bazel run .watch
         run: .github/scripts/vitest_integration.sh e2e/react --lockfile_mode=error
 
   graph:

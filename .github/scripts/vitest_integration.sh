@@ -126,11 +126,11 @@ watch=$root/.github/scripts/vitest_watch.sh
 }
 
 case "${VITEST_INTEGRATION_GROUP:-all}" in
-    vitest-runs)
-        core_checks "$@"
+    vitest-runs) core_checks "$@" ;;
+    watch)
+        watch_target_checks "$@"
         watch_run_checks "$@"
         ;;
-    watch-targets) watch_target_checks "$@" ;;
     all)
         core_checks "$@"
         watch_target_checks "$@"
