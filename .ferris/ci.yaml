@@ -197,11 +197,22 @@ jobs:
       - name: Dev server smoke
         run: .github/scripts/dev_server_smoke.sh e2e/nested //apps/web:web_vite_derived.dev 5199 --lockfile_mode=error
 
-  vitest-integration:
-    name: vitest-integration
+  vitest-integration-vitest-runs:
+    name: vitest-integration (vitest-runs)
     timeout_secs: 1800
+    env:
+      VITEST_INTEGRATION_GROUP: vitest-runs
     steps:
-      - name: Vitest integration checks
+      - name: Vitest integration, vitest runs
+        run: .github/scripts/vitest_integration.sh e2e/react --lockfile_mode=error
+
+  vitest-integration-watch:
+    name: vitest-integration (watch)
+    timeout_secs: 1800
+    env:
+      VITEST_INTEGRATION_GROUP: watch
+    steps:
+      - name: Vitest integration, .watch targets and bazel run .watch
         run: .github/scripts/vitest_integration.sh e2e/react --lockfile_mode=error
 
   graph:

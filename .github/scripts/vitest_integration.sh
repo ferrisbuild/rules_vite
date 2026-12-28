@@ -5,7 +5,6 @@ workspace=$1
 shift
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$workspace"
-testlogs=$(bazel info "$@" bazel-testlogs 2> /dev/null)
 
 junit_cases() {
     python3 - "$1" "$2" << 'EOF'
@@ -21,6 +20,8 @@ check() {
     echo "== $1"
 }
 
+core_checks() {
+testlogs=$(bazel info "$@" bazel-testlogs 2> /dev/null)
 check "test.log carries no ANSI escapes"
 bazel test "$@" //:unit_tests > /dev/null
 escapes=$(python3 -c 'import sys; print(open(sys.argv[1], "rb").read().count(b"\x1b["))' "$testlogs/unit_tests/test.log")
@@ -99,7 +100,9 @@ if calc != {"LH": 6, "LF": 6}:
     sys.exit(f"{sys.argv[1]}: src/lib/calc.js coverage is {calc}, expected 6/6 lines hit")
 PYTHON
 done
+}
 
+watch_target_checks() {
 check "every <name>.watch analyses and is tagged manual"
 for module in e2e/react e2e/shadcn e2e/nested example; do
     (
@@ -112,11 +115,31 @@ for module in e2e/react e2e/shadcn e2e/nested example; do
         echo "OK $module: every <name>.watch analyses and is tagged manual ($(echo "$watches" | wc -l | tr -d ' '))"
     )
 done
+}
 
+watch_run_checks() {
 check "bazel run <test>.watch reruns on an edit and leaves the workspace as it found it"
 watch=$root/.github/scripts/vitest_watch.sh
 "$watch" "$root/e2e/react" //:unit_tests . src/lib/calc.test.js 2 "$@"
 "$watch" "$root/e2e/nested" //apps/web:unit_tests_vitest_derived apps/web src/lib/calc.test.js 2 "$@"
 "$watch" "$root/e2e/nested" //apps/web:unit_tests_deps_vitest_derived apps/web src/lib/calc.test.js 2 "$@"
+}
 
-echo "OK: vitest integration checks passed"
+case "${VITEST_INTEGRATION_GROUP:-all}" in
+    vitest-runs) core_checks "$@" ;;
+    watch)
+        watch_target_checks "$@"
+        watch_run_checks "$@"
+        ;;
+    all)
+        core_checks "$@"
+        watch_target_checks "$@"
+        watch_run_checks "$@"
+        ;;
+    *)
+        echo "unknown VITEST_INTEGRATION_GROUP: ${VITEST_INTEGRATION_GROUP}"
+        exit 2
+        ;;
+esac
+
+echo "OK: vitest integration checks (${VITEST_INTEGRATION_GROUP:-all}) passed"
