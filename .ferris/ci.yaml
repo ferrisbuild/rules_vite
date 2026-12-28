@@ -1,0 +1,232 @@
+version: 1
+platform: linux/arm64
+jobs:
+  buildifier:
+    name: buildifier
+    timeout_secs: 900
+    steps:
+      - name: Buildifier
+        run: bazel run //:buildifier -- --mode=check --lint=warn $(git ls-files "*.bzl" "*.bazel" "BUILD.bazel" "MODULE.bazel")
+
+  root-bazel-8:
+    name: test (root, bazel-8)
+    workdir: "."
+    workspace: itstar_rules_vite
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=error -- //private/... //docs/...
+      - name: Test
+        run: bazel test --lockfile_mode=error --test_output=errors -- //private/... //docs/...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR" --targets //private/... //docs/...
+
+  root-bazel-9:
+    name: test (root, bazel-9)
+    workdir: "."
+    workspace: itstar_rules_vite
+    bazel_version: "9.x"
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=update -- //private/... //docs/...
+      - name: Test
+        run: bazel test --lockfile_mode=update --test_output=errors -- //private/... //docs/...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR" --targets //private/... //docs/...
+
+  vanilla-bazel-8:
+    name: test (vanilla, bazel-8)
+    workdir: e2e/vanilla
+    workspace: itstar_rules_vite-vanilla
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=error -- //...
+
+  vanilla-bazel-9:
+    name: test (vanilla, bazel-9)
+    workdir: e2e/vanilla
+    workspace: itstar_rules_vite-vanilla
+    bazel_version: "9.x"
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=update -- //...
+
+  react-bazel-8:
+    name: test (react, bazel-8)
+    workdir: e2e/react
+    workspace: itstar_rules_vite-react
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=error -- //...
+      - name: Test
+        run: bazel test --lockfile_mode=error --test_output=errors -- //...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR/e2e/react" --targets //... --require //:unit_tests=5 --require //:declared_config_test=5
+
+  react-bazel-9:
+    name: test (react, bazel-9)
+    workdir: e2e/react
+    workspace: itstar_rules_vite-react
+    bazel_version: "9.x"
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=update -- //...
+      - name: Test
+        run: bazel test --lockfile_mode=update --test_output=errors -- //...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR/e2e/react" --targets //... --require //:unit_tests=5 --require //:declared_config_test=5
+
+  shadcn-bazel-8:
+    name: test (shadcn, bazel-8)
+    workdir: e2e/shadcn
+    workspace: itstar_rules_vite-shadcn
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=error -- //...
+      - name: Test
+        run: bazel test --lockfile_mode=error --test_output=errors -- //...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR/e2e/shadcn" --targets //...
+
+  shadcn-bazel-9:
+    name: test (shadcn, bazel-9)
+    workdir: e2e/shadcn
+    workspace: itstar_rules_vite-shadcn
+    bazel_version: "9.x"
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=update -- //...
+      - name: Test
+        run: bazel test --lockfile_mode=update --test_output=errors -- //...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR/e2e/shadcn" --targets //...
+
+  nested-bazel-8:
+    name: test (nested, bazel-8)
+    workdir: e2e/nested
+    workspace: itstar_rules_vite-nested
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=error -- //...
+      - name: Test
+        run: bazel test --lockfile_mode=error --test_output=errors -- //...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR/e2e/nested" --targets //...
+
+  nested-bazel-9:
+    name: test (nested, bazel-9)
+    workdir: e2e/nested
+    workspace: itstar_rules_vite-nested
+    bazel_version: "9.x"
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=update -- //...
+      - name: Test
+        run: bazel test --lockfile_mode=update --test_output=errors -- //...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR/e2e/nested" --targets //...
+
+  example-bazel-8:
+    name: test (example, bazel-8)
+    workdir: example
+    workspace: itstar_rules_vite-example
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=error -- //...
+      - name: Test
+        run: bazel test --lockfile_mode=error --test_output=errors -- //...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR/example" --targets //...
+
+  example-bazel-9:
+    name: test (example, bazel-9)
+    workdir: example
+    workspace: itstar_rules_vite-example
+    bazel_version: "9.x"
+    timeout_secs: 1800
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=update -- //...
+      - name: Test
+        run: bazel test --lockfile_mode=update --test_output=errors -- //...
+      - name: Test reports
+        run: python3 "$FERRIS_REPO_DIR/.github/scripts/junit_report.py" "$FERRIS_REPO_DIR/example" --targets //...
+
+  dev-server-react-vite7:
+    name: dev-server (react-vite7-ts-config)
+    timeout_secs: 1800
+    steps:
+      - name: Dev server smoke
+        run: .github/scripts/dev_server_smoke.sh e2e/react //:web.dev 5199 --lockfile_mode=error
+
+  dev-server-react-deps:
+    name: dev-server (react-deps-mode-links)
+    timeout_secs: 1800
+    steps:
+      - name: Dev server smoke
+        run: .github/scripts/dev_server_smoke.sh e2e/react //:web_deps.dev 5199 --lockfile_mode=error
+
+  dev-server-vanilla:
+    name: dev-server (vanilla-vite7-js-config)
+    timeout_secs: 1800
+    steps:
+      - name: Dev server smoke
+        run: .github/scripts/dev_server_smoke.sh e2e/vanilla //:web.dev 5199 --lockfile_mode=error
+
+  dev-server-example:
+    name: dev-server (example-vite8-ts-config-overlays)
+    timeout_secs: 1800
+    steps:
+      - name: Dev server smoke
+        run: .github/scripts/dev_server_smoke.sh example //apps/dashboard:app.dev 5199 --lockfile_mode=error
+
+  dev-server-nested:
+    name: dev-server (nested-pnpm-importer)
+    timeout_secs: 1800
+    steps:
+      - name: Dev server smoke
+        run: .github/scripts/dev_server_smoke.sh e2e/nested //apps/web:web_vite_derived.dev 5199 --lockfile_mode=error
+
+  vitest-integration:
+    name: vitest-integration
+    timeout_secs: 1800
+    steps:
+      - name: Vitest integration checks
+        run: .github/scripts/vitest_integration.sh e2e/react --lockfile_mode=error
+
+  graph:
+    name: graph
+    timeout_secs: 1800
+    needs:
+      - root-bazel-8
+      - vanilla-bazel-8
+      - react-bazel-8
+      - shadcn-bazel-8
+      - nested-bazel-8
+      - example-bazel-8
+    on:
+      push_default_branch: true
+      pull_request: false
+    graph_publish:
+      - dir: "."
+        workspace: itstar_rules_vite
+      - dir: e2e/vanilla
+        workspace: itstar_rules_vite-vanilla
+      - dir: e2e/react
+        workspace: itstar_rules_vite-react
+      - dir: e2e/shadcn
+        workspace: itstar_rules_vite-shadcn
+      - dir: e2e/nested
+        workspace: itstar_rules_vite-nested
+      - dir: example
+        workspace: itstar_rules_vite-example
