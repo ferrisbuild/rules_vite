@@ -9,7 +9,7 @@ it.
 ## Layout
 
 ```
-MODULE.bazel            bazel_dep rules_vite, node + npm toolchains,
+MODULE.bazel            bazel_dep ferris_rules_vite, node + npm toolchains,
                         shadcn extension pinned by shadcn-lock.json
 BUILD.bazel             npm_link_all_packages (one linked tree for all apps)
 package.json            every dependency of every app
@@ -56,14 +56,14 @@ bazel test //apps/forms:unit_tests
 bazel run //apps/dashboard:app.dev
 ```
 
-Sources are served live from the workspace with vite's native HMR — editing
+Sources are served live from the workspace with vite's native HMR: editing
 any file under `components/src/` propagates to every running application,
 because the dev server links the same directory the build injects.
 
 ## Module resolution
 
 The example is a standalone Bazel module nested inside the ruleset, so its
-`MODULE.bazel` carries a `local_path_override` that resolves `rules_vite`
-to the parent directory — plain `bazel build //apps/...` works from a
-clean checkout. Delete the override once rules_vite is published to the
+`MODULE.bazel` carries a `local_path_override` that resolves `ferris_rules_vite`
+to the parent directory, so plain `bazel build //apps/...` works from a
+clean checkout. Delete the override once `ferris_rules_vite` is published to the
 BCR and the `bazel_dep` version resolves on its own.

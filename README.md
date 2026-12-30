@@ -1,12 +1,14 @@
 # rules_vite
 
-[![CI](https://img.shields.io/github/actions/workflow/status/itstar-tech/rules_vite/ci.yml?branch=main&style=flat-square&label=CI&labelColor=1B1240&color=14B8A6)](https://github.com/itstar-tech/rules_vite/actions/workflows/ci.yml)
-[![BCR](https://img.shields.io/badge/BCR-itstar__rules__vite-5EEAD4?style=flat-square&labelColor=1B1240)](https://registry.bazel.build/modules/itstar_rules_vite)
+[![CI](https://img.shields.io/github/actions/workflow/status/ferrisbuild/rules_vite/ci.yml?branch=main&style=flat-square&label=CI&labelColor=1B1240&color=14B8A6)](https://github.com/ferrisbuild/rules_vite/actions/workflows/ci.yml)
+[![BCR](https://img.shields.io/badge/BCR-ferris__rules__vite-5EEAD4?style=flat-square&labelColor=1B1240)](https://registry.bazel.build/modules/ferris_rules_vite)
 [![Bazel](https://img.shields.io/badge/Bazel-8%2B-BE49F0?style=flat-square&labelColor=1B1240)](https://bazel.build/)
+[![FerrisBuild](https://img.shields.io/badge/FerrisBuild-ferris.build-14B8A6?style=flat-square&labelColor=1B1240)](https://ferris.build)
 [![License](https://img.shields.io/badge/License-Apache%202.0-14B8A6?style=flat-square&labelColor=1B1240)](LICENSE)
 
 [Vite](https://vite.dev/) build, [Vitest](https://vitest.dev/) test, dev
-server, and node CLI rules for Bazel with bzlmod.
+server, and node CLI rules for Bazel with bzlmod, maintained by
+[FerrisBuild](https://ferris.build) ([github.com/ferrisbuild/rules_vite](https://github.com/ferrisbuild/rules_vite)).
 
 ## Quickstart
 
@@ -17,7 +19,7 @@ rules_nodejs toolchain registered.
 `MODULE.bazel`:
 
 ```starlark
-bazel_dep(name = "itstar_rules_vite", version = "0.1.3")
+bazel_dep(name = "ferris_rules_vite", version = "0.1.4")
 bazel_dep(name = "aspect_rules_js", version = "3.1.2")
 bazel_dep(name = "rules_nodejs", version = "6.7.4")
 
@@ -38,7 +40,7 @@ use_repo(npm, "npm")
 
 ```starlark
 load("@npm//:defs.bzl", "npm_link_all_packages")
-load("@itstar_rules_vite//:defs.bzl", "vite_build", "vite_run", "vitest_test")
+load("@ferris_rules_vite//:defs.bzl", "vite_build", "vite_run", "vitest_test")
 
 npm_link_all_packages(name = "node_modules")
 
@@ -210,10 +212,10 @@ component set, one lockfile - lives in [example/](example/README.md).
 
 ## shadcn components (experimental)
 
-> Experimental: `@itstar_rules_vite//experimental/shadcn` is opt-in and outside semver; it may change or move to its own module without a major release. The old `@itstar_rules_vite//shadcn` path still works but is deprecated.
+> Experimental: `@ferris_rules_vite//experimental/shadcn` is opt-in and outside semver; it may change or move to its own module without a major release. The old `@ferris_rules_vite//shadcn` path still works but is deprecated.
 
 ```starlark
-shadcn = use_extension("@itstar_rules_vite//experimental/shadcn:extensions.bzl", "shadcn")
+shadcn = use_extension("@ferris_rules_vite//experimental/shadcn:extensions.bzl", "shadcn")
 shadcn.components(name = "shadcn", lock = "//:shadcn-lock.json")
 use_repo(shadcn, "shadcn")
 ```

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4
+
+- Rename the Bzlmod module to `ferris_rules_vite`: the repository moved to
+  [ferrisbuild/rules_vite](https://github.com/ferrisbuild/rules_vite). Replace
+  `bazel_dep(name = "itstar_rules_vite", ...)` with
+  `bazel_dep(name = "ferris_rules_vite", ...)` and `@itstar_rules_vite//` with
+  `@ferris_rules_vite//` in `load()` and `use_extension()`. `itstar_rules_vite`
+  gets no further releases.
+
 ## 0.1.3
 
 - Drop `compatibility_level` from `module()`; it is a no-op in current Bazel.
