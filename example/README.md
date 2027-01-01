@@ -65,5 +65,6 @@ because the dev server links the same directory the build injects.
 The example is a standalone Bazel module nested inside the ruleset, so its
 `MODULE.bazel` carries a `local_path_override` that resolves `ferris_rules_vite`
 to the parent directory, so plain `bazel build //apps/...` works from a
-clean checkout. Delete the override once `ferris_rules_vite` is published to the
-BCR and the `bazel_dep` version resolves on its own.
+clean checkout. Its `bazel_dep` version, `0.0.0`, is never published. To use
+the module from the BCR, delete the override and set that version to a
+released one.
