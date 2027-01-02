@@ -1,5 +1,5 @@
 {
-  "homepage": "https://github.com/itstar-tech/rules_vite",
+  "homepage": "https://github.com/ferrisbuild/rules_vite",
   "maintainers": [
     {
       "email": "xangcastle@gmail.com",
@@ -9,7 +9,7 @@
     }
   ],
   "repository": [
-    "github:itstar-tech/rules_vite"
+    "github:ferrisbuild/rules_vite"
   ],
   "versions": [],
   "yanked_versions": {}
